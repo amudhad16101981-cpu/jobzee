@@ -1,0 +1,1 @@
+const r=require('express').Router();const c=require('../controllers/jobController');const auth=require('../middleware/auth');r.get('/',c.getJobs);r.get('/:id',c.getJob);r.post('/',auth.authenticateJWT,c.createJob);r.put('/:id',auth.authenticateJWT,c.updateJob);r.delete('/:id',auth.authenticateJWT,c.deleteJob);module.exports=r;
